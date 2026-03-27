@@ -1,0 +1,14 @@
+Django>=5.0,<6
+djangorestframework>=3.15,<4
+channels>=4.0,<5
+PyYAML>=6.0,<7
+
+# LLM wrapper para OpenAI (ChatGPT), usado por `backend/agent/nodes.py`
+langchain-openai>=0.1.0,<1
+
+# Orquestacion del agente (LangGraph)
+langgraph==0.6.7
+
+# Servidor ASGI (para Channels/WebSocket)
+uvicorn[standard]>=0.27,<1
+

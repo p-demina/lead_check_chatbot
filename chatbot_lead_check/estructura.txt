@@ -1,0 +1,36 @@
+lead-evaluator/
+├── backend/
+│   ├── manage.py
+│   ├── config/
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   └── asgi.py              # Para Django Channels (WS opcional)
+│   │
+│   ├── chat/                    # App principal Django
+│   │   ├── models.py            # Session, Message, LeadReport
+│   │   ├── views.py             # ChatView, SessionView
+│   │   ├── serializers.py
+│   │   ├── urls.py
+│   │   └── consumers.py         # WebSocket consumer (opcional)
+│   │
+│   ├── agent/                   # Todo lo de LangGraph
+│   │   ├── graph.py             # Definición del grafo
+│   │   ├── nodes.py             # Nodos: make_question, evaluate, decide, summarize
+│   │   ├── state.py             # TypedDict del estado del agente
+│   │   ├── prompts.py           # Prompts del sistema
+│   │   └── question_loader.py   # Lee questions.yaml
+│   │
+│   └── questions.yaml           # ← EDITAR AQUÍ las preguntas
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── components/
+│   │   │   ├── ChatWindow.jsx
+│   │   │   ├── MessageBubble.jsx
+│   │   │   └── InputBar.jsx
+│   │   └── api.js               # fetch / WebSocket helper
+│   └── package.json
+│
+├── docker-compose.yml
+└── requirements.txt
